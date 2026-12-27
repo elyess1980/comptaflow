@@ -1,5 +1,7 @@
 # ComptaFlow
 
+[![Tests](https://github.com/elyess1980/comptaflow/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/elyess1980/comptaflow/actions/workflows/test.yml)
+
 Pré-comptabilité multi-agents pour un cabinet comptable : dépôt de pièces (PDF texte, CSV, TXT),
 extraction des champs, proposition d'écritures équilibrées, détection des risques (doublons, TVA),
 validation humaine obligatoire, puis export CSV avec empreinte SHA-256.
