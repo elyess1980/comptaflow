@@ -1,0 +1,80 @@
+# Pile ComptaFlow durcie (etape 10) : base PostgreSQL 16 + API en prod.
+# Le service app tourne en non-root, racine en lecture seule, tmpfs pour /tmp,
+# toutes capacites retirees. Aucun Redis (CACHE = aucun en v1, voir phase 0).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: comptaflow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: comptaflow
+      POSTGRES_USER: comptaflow_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?POSTGRES_ADMIN_PASSWORD manquant dans .env}
+      # Mots de passe des deux roles applicatifs, lus par db/init/01_roles.sh
+      RO_PASSWORD: ${RO_PASSWORD:?RO_PASSWORD manquant dans .env}
+      APP_PASSWORD: ${APP_PASSWORD:?APP_PASSWORD manquant dans .env}
+      TZ: Europe/Paris
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/init/01_roles.sh:/docker-entrypoint-initdb.d/01_roles.sh:ro
+      - ./db/init/02_schema.sql:/docker-entrypoint-initdb.d/02_schema.sql:ro
+      - ./db/init/03_grants.sql:/docker-entrypoint-initdb.d/03_grants.sql:ro
+      - ./db/init/04_seed_dev.sql:/docker-entrypoint-initdb.d/04_seed_dev.sql:ro
+      - ./db/init/05_checkpoints.sql:/docker-entrypoint-initdb.d/05_checkpoints.sql:ro
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comptaflow_admin -d comptaflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: comptaflow-api:0.1.0
+    container_name: comptaflow-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: prod
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      DATABASE_URL: postgresql://comptaflow_app:${APP_PASSWORD}@db:5432/comptaflow
+      DATABASE_RO_URL: postgresql://comptaflow_ro:${RO_PASSWORD}@db:5432/comptaflow
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - comptaflow_logs:/app/logs
+      - comptaflow_data:/app/data
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -c
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 10
+
+volumes:
+  db_data:
+  comptaflow_logs:
+  comptaflow_data:

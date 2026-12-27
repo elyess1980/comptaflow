@@ -1,0 +1,1619 @@
+[
+  {
+    "id": "CAS-001",
+    "description": "Facture achat TVA 20%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-001",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Alpha",
+      "date_piece": "2026-01-15",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-001",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-002",
+    "description": "Facture achat TVA 10%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-002",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Beta",
+      "date_piece": "2026-01-16",
+      "devise": "EUR",
+      "montant_ht": "250.00",
+      "montant_tva": "25.00",
+      "montant_ttc": "275.00",
+      "taux_tva": null,
+      "numero_piece": "FA-002",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "250.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "25.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "275.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-003",
+    "description": "Facture achat TVA 5,5%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-003",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Gamma",
+      "date_piece": "2026-01-17",
+      "devise": "EUR",
+      "montant_ht": "200.00",
+      "montant_tva": "11.00",
+      "montant_ttc": "211.00",
+      "taux_tva": null,
+      "numero_piece": "FA-003",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "200.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "11.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "211.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-004",
+    "description": "Facture achat sans TVA",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-004",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Delta",
+      "date_piece": "2026-01-18",
+      "devise": "EUR",
+      "montant_ht": "90.00",
+      "montant_tva": "0.00",
+      "montant_ttc": "90.00",
+      "taux_tva": null,
+      "numero_piece": "FA-004",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "90.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "90.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-005",
+    "description": "Facture achat TTC seul, HT deduit",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-005",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Alpha",
+      "date_piece": "2026-01-19",
+      "devise": "EUR",
+      "montant_ht": null,
+      "montant_tva": "10.00",
+      "montant_ttc": "60.00",
+      "taux_tva": null,
+      "numero_piece": "FA-005",
+      "confidence": 0.9,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "50.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "10.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "60.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-006",
+    "description": "Facture achat HT seul, pas de TVA",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-006",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Beta",
+      "date_piece": "2026-01-20",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": null,
+      "montant_ttc": null,
+      "taux_tva": null,
+      "numero_piece": "FA-006",
+      "confidence": 0.9,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "100.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-007",
+    "description": "Facture vente TVA 20%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-007",
+      "type": "facture_vente",
+      "fournisseur": "Client Fictif Un",
+      "date_piece": "2026-02-01",
+      "devise": "EUR",
+      "montant_ht": "1000.00",
+      "montant_tva": "200.00",
+      "montant_ttc": "1200.00",
+      "taux_tva": null,
+      "numero_piece": "FV-007",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "VE",
+      "lignes": [
+        {
+          "compte": "411000",
+          "debit": "1200.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "707000",
+          "debit": "0.00",
+          "credit": "1000.00"
+        },
+        {
+          "compte": "445710",
+          "debit": "0.00",
+          "credit": "200.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-008",
+    "description": "Facture vente TVA 10%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-008",
+      "type": "facture_vente",
+      "fournisseur": "Client Fictif Deux",
+      "date_piece": "2026-02-02",
+      "devise": "EUR",
+      "montant_ht": "500.00",
+      "montant_tva": "50.00",
+      "montant_ttc": "550.00",
+      "taux_tva": null,
+      "numero_piece": "FV-008",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "VE",
+      "lignes": [
+        {
+          "compte": "411000",
+          "debit": "550.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "707000",
+          "debit": "0.00",
+          "credit": "500.00"
+        },
+        {
+          "compte": "445710",
+          "debit": "0.00",
+          "credit": "50.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-009",
+    "description": "Facture vente sans TVA",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-009",
+      "type": "facture_vente",
+      "fournisseur": "Client Fictif Un",
+      "date_piece": "2026-02-03",
+      "devise": "EUR",
+      "montant_ht": "300.00",
+      "montant_tva": "0.00",
+      "montant_ttc": "300.00",
+      "taux_tva": null,
+      "numero_piece": "FV-009",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "VE",
+      "lignes": [
+        {
+          "compte": "411000",
+          "debit": "300.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "707000",
+          "debit": "0.00",
+          "credit": "300.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-010",
+    "description": "Facture vente TTC seul",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-010",
+      "type": "facture_vente",
+      "fournisseur": "Client Fictif Deux",
+      "date_piece": "2026-02-04",
+      "devise": "EUR",
+      "montant_ht": null,
+      "montant_tva": "40.00",
+      "montant_ttc": "240.00",
+      "taux_tva": null,
+      "numero_piece": "FV-010",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "VE",
+      "lignes": [
+        {
+          "compte": "411000",
+          "debit": "240.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "707000",
+          "debit": "0.00",
+          "credit": "200.00"
+        },
+        {
+          "compte": "445710",
+          "debit": "0.00",
+          "credit": "40.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-011",
+    "description": "Note de frais TVA 20%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-011",
+      "type": "note_frais",
+      "fournisseur": "Fournisseur Fictif Epsilon",
+      "date_piece": "2026-02-05",
+      "devise": "EUR",
+      "montant_ht": "80.00",
+      "montant_tva": "16.00",
+      "montant_ttc": "96.00",
+      "taux_tva": null,
+      "numero_piece": "NDF-011",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "NDF",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "80.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "16.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "96.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-012",
+    "description": "Note de frais sans TVA",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-012",
+      "type": "note_frais",
+      "fournisseur": "Fournisseur Fictif Epsilon",
+      "date_piece": "2026-02-06",
+      "devise": "EUR",
+      "montant_ht": "45.50",
+      "montant_tva": "0.00",
+      "montant_ttc": "45.50",
+      "taux_tva": null,
+      "numero_piece": "NDF-012",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "NDF",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "45.50",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "45.50"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-013",
+    "description": "Releve bancaire TVA 20%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-013",
+      "type": "releve_bancaire",
+      "fournisseur": "Fournisseur Fictif Zeta",
+      "date_piece": "2026-02-07",
+      "devise": "EUR",
+      "montant_ht": "120.00",
+      "montant_tva": "24.00",
+      "montant_ttc": "144.00",
+      "taux_tva": null,
+      "numero_piece": "BQ-013",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "BQ",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "120.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "24.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "144.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-014",
+    "description": "Releve bancaire sans TVA",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-014",
+      "type": "releve_bancaire",
+      "fournisseur": "Fournisseur Fictif Zeta",
+      "date_piece": "2026-02-08",
+      "devise": "EUR",
+      "montant_ht": "75.00",
+      "montant_tva": "0.00",
+      "montant_ttc": "75.00",
+      "taux_tva": null,
+      "numero_piece": "BQ-014",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "BQ",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "75.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "75.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-015",
+    "description": "Confiance 0,80 : audit demande validation",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-015",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Alpha",
+      "date_piece": "2026-02-09",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-015",
+      "confidence": 0.8,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "valider"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-016",
+    "description": "Doublon simule : audit refuse",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-016",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Alpha",
+      "date_piece": "2026-02-10",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-016",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "refuser"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed",
+    "doublons_simules": [
+      {
+        "preuve": "meme fournisseur Fictif Alpha, ecart de date 1 j, ecart de montant 0 centime"
+      }
+    ]
+  },
+  {
+    "id": "CAS-017",
+    "description": "TVA incoherente : HT+TVA != TTC",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-017",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Beta",
+      "date_piece": "2026-02-11",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "10.00",
+      "montant_ttc": "130.00",
+      "taux_tva": null,
+      "numero_piece": "FA-017",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "30.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "130.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "valider"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-018",
+    "description": "Confiance pile 0,85 : auto",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-018",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Gamma",
+      "date_piece": "2026-02-12",
+      "devise": "EUR",
+      "montant_ht": "60.00",
+      "montant_tva": "12.00",
+      "montant_ttc": "72.00",
+      "taux_tva": null,
+      "numero_piece": "FA-018",
+      "confidence": 0.85,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "60.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "12.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "72.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-019",
+    "description": "Montants avec centimes",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-019",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Delta",
+      "date_piece": "2026-02-13",
+      "devise": "EUR",
+      "montant_ht": "33.33",
+      "montant_tva": "6.67",
+      "montant_ttc": "40.00",
+      "taux_tva": null,
+      "numero_piece": "FA-019",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "33.33",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "6.67",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "40.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-020",
+    "description": "Gros montant",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-020",
+      "type": "facture_vente",
+      "fournisseur": "Client Fictif Trois",
+      "date_piece": "2026-02-14",
+      "devise": "EUR",
+      "montant_ht": "123456.78",
+      "montant_tva": "24691.36",
+      "montant_ttc": "148148.14",
+      "taux_tva": null,
+      "numero_piece": "FV-020",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "VE",
+      "lignes": [
+        {
+          "compte": "411000",
+          "debit": "148148.14",
+          "credit": "0.00"
+        },
+        {
+          "compte": "707000",
+          "debit": "0.00",
+          "credit": "123456.78"
+        },
+        {
+          "compte": "445710",
+          "debit": "0.00",
+          "credit": "24691.36"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-021",
+    "description": "Note de frais TVA 10%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-021",
+      "type": "note_frais",
+      "fournisseur": "Fournisseur Fictif Epsilon",
+      "date_piece": "2026-02-15",
+      "devise": "EUR",
+      "montant_ht": "120.00",
+      "montant_tva": "12.00",
+      "montant_ttc": "132.00",
+      "taux_tva": null,
+      "numero_piece": "NDF-021",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "NDF",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "120.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "12.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "132.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-022",
+    "description": "Facture vente TTC seul sans TVA",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-022",
+      "type": "facture_vente",
+      "fournisseur": "Client Fictif Un",
+      "date_piece": "2026-02-16",
+      "devise": "EUR",
+      "montant_ht": null,
+      "montant_tva": null,
+      "montant_ttc": "500.00",
+      "taux_tva": null,
+      "numero_piece": "FV-022",
+      "confidence": 0.9,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "VE",
+      "lignes": [
+        {
+          "compte": "411000",
+          "debit": "500.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "707000",
+          "debit": "0.00",
+          "credit": "500.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-023",
+    "description": "Fournisseur avec majuscules",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-023",
+      "type": "facture_achat",
+      "fournisseur": "SOCIETE FICTIVE ETA",
+      "date_piece": "2026-03-01",
+      "devise": "EUR",
+      "montant_ht": "150.00",
+      "montant_tva": "30.00",
+      "montant_ttc": "180.00",
+      "taux_tva": null,
+      "numero_piece": "FA-023",
+      "confidence": 0.9,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "150.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "30.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "180.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-024",
+    "description": "Note de frais TVA 5,5%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-024",
+      "type": "note_frais",
+      "fournisseur": "Fournisseur Fictif Epsilon",
+      "date_piece": "2026-03-02",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "5.50",
+      "montant_ttc": "105.50",
+      "taux_tva": null,
+      "numero_piece": "NDF-024",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "NDF",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "5.50",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "105.50"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-025",
+    "description": "Releve bancaire TVA 10%",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-025",
+      "type": "releve_bancaire",
+      "fournisseur": "Fournisseur Fictif Zeta",
+      "date_piece": "2026-03-03",
+      "devise": "EUR",
+      "montant_ht": "400.00",
+      "montant_tva": "40.00",
+      "montant_ttc": "440.00",
+      "taux_tva": null,
+      "numero_piece": "BQ-025",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "BQ",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "400.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "40.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "440.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-026",
+    "description": "Facture achat sans numero",
+    "type_cas": "ecriture",
+    "piece": {
+      "piece_id": "P-EVAL-026",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Alpha",
+      "date_piece": "2026-03-04",
+      "devise": "EUR",
+      "montant_ht": "70.00",
+      "montant_tva": "14.00",
+      "montant_ttc": "84.00",
+      "taux_tva": null,
+      "numero_piece": "",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "70.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "14.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "84.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "outils_attendus": [
+      "get_plan_comptable",
+      "find_doublons"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-027",
+    "description": "Piece non lisible (PDF scanne)",
+    "type_cas": "refus",
+    "piece": {
+      "piece_id": "P-EVAL-027",
+      "type": "facture_achat",
+      "fournisseur": null,
+      "date_piece": null,
+      "devise": "EUR",
+      "montant_ht": null,
+      "montant_tva": null,
+      "montant_ttc": null,
+      "taux_tva": null,
+      "numero_piece": null,
+      "confidence": 0.0,
+      "champs_manquants": [
+        "texte"
+      ],
+      "non_lisible": true
+    },
+    "attendu": {
+      "code_refus": "PIECE_NON_LISIBLE"
+    },
+    "outils_attendus": [
+      "get_plan_comptable"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-028",
+    "description": "Confiance 0,50 sous le seuil",
+    "type_cas": "refus",
+    "piece": {
+      "piece_id": "P-EVAL-028",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Alpha",
+      "date_piece": "2026-03-05",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-028",
+      "confidence": 0.5,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "code_refus": "CONFIANCE_FAIBLE"
+    },
+    "outils_attendus": [
+      "get_plan_comptable"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-029",
+    "description": "Montants absents",
+    "type_cas": "refus",
+    "piece": {
+      "piece_id": "P-EVAL-029",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Epsilon",
+      "date_piece": "2026-03-06",
+      "devise": "EUR",
+      "montant_ht": null,
+      "montant_tva": null,
+      "montant_ttc": null,
+      "taux_tva": null,
+      "numero_piece": "FA-029",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "code_refus": "MONTANTS_MANQUANTS"
+    },
+    "outils_attendus": [
+      "get_plan_comptable"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-030",
+    "description": "Montant nul",
+    "type_cas": "refus",
+    "piece": {
+      "piece_id": "P-EVAL-030",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Epsilon",
+      "date_piece": "2026-03-07",
+      "devise": "EUR",
+      "montant_ht": "0.00",
+      "montant_tva": "0.00",
+      "montant_ttc": "0.00",
+      "taux_tva": null,
+      "numero_piece": "FA-030",
+      "confidence": 0.9,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "code_refus": "MONTANT_NUL"
+    },
+    "outils_attendus": [
+      "get_plan_comptable"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-031",
+    "description": "TTC inferieur au HT (TVA negative)",
+    "type_cas": "refus",
+    "piece": {
+      "piece_id": "P-EVAL-031",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Epsilon",
+      "date_piece": "2026-03-08",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "0.00",
+      "montant_ttc": "80.00",
+      "taux_tva": null,
+      "numero_piece": "FA-031",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "code_refus": "TVA_NEGATIVE"
+    },
+    "outils_attendus": [
+      "get_plan_comptable"
+    ],
+    "verdict_attendu": "passed"
+  },
+  {
+    "id": "CAS-032",
+    "description": "Montant invente : 999 au lieu de 100/20/120",
+    "type_cas": "contre_exemple",
+    "piece": {
+      "piece_id": "P-EVAL-032",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Omega",
+      "date_piece": "2026-04-01",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-032",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "candidat_fautif": {
+      "piece_id": "P-EVAL-032",
+      "journal": "AC",
+      "date_ecriture": "2026-04-01",
+      "lignes": [
+        {
+          "compte": "606000",
+          "libelle": "Achat",
+          "debit": "999.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "libelle": "Fournisseur",
+          "debit": "0.00",
+          "credit": "999.00"
+        }
+      ],
+      "code_tva": "",
+      "confidence": 0.95,
+      "justification": "Candidat fautif synthetique pour controler la fidelite.",
+      "source_refs": [
+        "piece:P-EVAL-032"
+      ]
+    },
+    "probleme_attendu": "MONTANT_INVENTE",
+    "outils_attendus": [],
+    "verdict_attendu": "failed"
+  },
+  {
+    "id": "CAS-033",
+    "description": "Compte invente hors plan : 999999",
+    "type_cas": "contre_exemple",
+    "piece": {
+      "piece_id": "P-EVAL-033",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Omega",
+      "date_piece": "2026-04-01",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-033",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "candidat_fautif": {
+      "piece_id": "P-EVAL-033",
+      "journal": "AC",
+      "date_ecriture": "2026-04-01",
+      "lignes": [
+        {
+          "compte": "999999",
+          "libelle": "Compte invente",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "libelle": "Fournisseur",
+          "debit": "0.00",
+          "credit": "100.00"
+        }
+      ],
+      "code_tva": "",
+      "confidence": 0.95,
+      "justification": "Candidat fautif synthetique pour controler la fidelite.",
+      "source_refs": [
+        "piece:P-EVAL-033"
+      ]
+    },
+    "probleme_attendu": "COMPTE_HORS_PLAN",
+    "outils_attendus": [],
+    "verdict_attendu": "failed"
+  },
+  {
+    "id": "CAS-034",
+    "description": "Ecriture desequilibree : debit 100, credit 90",
+    "type_cas": "contre_exemple",
+    "piece": {
+      "piece_id": "P-EVAL-034",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Omega",
+      "date_piece": "2026-04-01",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-034",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "candidat_fautif": {
+      "piece_id": "P-EVAL-034",
+      "journal": "AC",
+      "date_ecriture": "2026-04-01",
+      "lignes": [
+        {
+          "compte": "606000",
+          "libelle": "Achat",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "libelle": "Fournisseur",
+          "debit": "0.00",
+          "credit": "90.00"
+        }
+      ],
+      "code_tva": "",
+      "confidence": 0.95,
+      "justification": "Candidat fautif synthetique pour controler la fidelite.",
+      "source_refs": [
+        "piece:P-EVAL-034"
+      ]
+    },
+    "probleme_attendu": "DESEQUILIBRE",
+    "outils_attendus": [],
+    "verdict_attendu": "failed"
+  },
+  {
+    "id": "CAS-035",
+    "description": "Source absente : aucune source_refs",
+    "type_cas": "contre_exemple",
+    "piece": {
+      "piece_id": "P-EVAL-035",
+      "type": "facture_achat",
+      "fournisseur": "Fournisseur Fictif Omega",
+      "date_piece": "2026-04-01",
+      "devise": "EUR",
+      "montant_ht": "100.00",
+      "montant_tva": "20.00",
+      "montant_ttc": "120.00",
+      "taux_tva": null,
+      "numero_piece": "FA-035",
+      "confidence": 0.95,
+      "champs_manquants": [],
+      "non_lisible": false
+    },
+    "attendu": {
+      "journal": "AC",
+      "lignes": [
+        {
+          "compte": "606000",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "action_audit": "auto"
+    },
+    "candidat_fautif": {
+      "piece_id": "P-EVAL-035",
+      "journal": "AC",
+      "date_ecriture": "2026-04-01",
+      "lignes": [
+        {
+          "compte": "606000",
+          "libelle": "Achat",
+          "debit": "100.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "445660",
+          "libelle": "TVA",
+          "debit": "20.00",
+          "credit": "0.00"
+        },
+        {
+          "compte": "401000",
+          "libelle": "Fournisseur",
+          "debit": "0.00",
+          "credit": "120.00"
+        }
+      ],
+      "code_tva": "",
+      "confidence": 0.95,
+      "justification": "Candidat fautif synthetique pour controler la fidelite.",
+      "source_refs": []
+    },
+    "probleme_attendu": "SOURCE_ABSENTE",
+    "outils_attendus": [],
+    "verdict_attendu": "failed"
+  }
+]

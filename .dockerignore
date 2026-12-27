@@ -1,0 +1,26 @@
+# Secrets et fichiers locaux : jamais dans l'image Docker.
+.env
+.env.*
+.env.local
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.cloud-attachments
+.freebuff
+
+# Donnees du cabinet, logs et rapports locaux.
+data
+logs
+evals/reports
+*.log
+
+# Outils de developpement.
+tests
+docker-compose*.yml

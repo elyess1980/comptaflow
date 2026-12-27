@@ -1,0 +1,10 @@
+# Exemple de surcharge pour le developpement local.
+# A copier en docker-compose.override.yml (non suivi par git), puis adapter.
+# Le compose principal reste durci ; cette surcharge ne doit jamais partir en production.
+services:
+  app:
+    environment:
+      APP_ENV: dev
+      API_HOST: 127.0.0.1
+    ports:
+      - "127.0.0.1:8000:8000"

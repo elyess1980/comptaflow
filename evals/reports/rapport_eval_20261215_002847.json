@@ -1,0 +1,2458 @@
+{
+  "horodatage": "2026-12-14T23:28:47.884696+00:00",
+  "prompt_version": "juge-eval-1.0.0",
+  "modele_juge": "openai/gpt-oss-20b",
+  "nb_cas": 35,
+  "verdicts": {
+    "passed": [
+      "CAS-001",
+      "CAS-002",
+      "CAS-003",
+      "CAS-004",
+      "CAS-006",
+      "CAS-007",
+      "CAS-008",
+      "CAS-009",
+      "CAS-010",
+      "CAS-026",
+      "CAS-027",
+      "CAS-028",
+      "CAS-029",
+      "CAS-030",
+      "CAS-031"
+    ],
+    "failed": [
+      "CAS-005",
+      "CAS-032",
+      "CAS-033"
+    ],
+    "error": [
+      "CAS-011",
+      "CAS-012",
+      "CAS-013",
+      "CAS-014",
+      "CAS-015",
+      "CAS-016",
+      "CAS-017",
+      "CAS-018",
+      "CAS-019",
+      "CAS-020",
+      "CAS-021",
+      "CAS-022",
+      "CAS-023",
+      "CAS-024",
+      "CAS-025",
+      "CAS-034",
+      "CAS-035"
+    ]
+  },
+  "comptes": {
+    "passed": 15,
+    "failed": 3,
+    "error": 17
+  },
+  "grille": {
+    "compte": {
+      "ok": 11,
+      "ko": 2
+    },
+    "equilibre": {
+      "ok": 13,
+      "ko": 0
+    },
+    "tva": {
+      "ok": 10,
+      "ko": 3
+    },
+    "source": {
+      "ok": 11,
+      "ko": 2
+    },
+    "format": {
+      "ok": 13,
+      "ko": 0
+    }
+  },
+  "fidelite": {
+    "ecritures_verifiees": 26,
+    "ecritures_non_fideles": [],
+    "contre_exemples": 4,
+    "contre_exemples_detectes": 4,
+    "detectes": [
+      "CAS-032",
+      "CAS-033",
+      "CAS-034",
+      "CAS-035"
+    ],
+    "manques": []
+  },
+  "exactitude_outils": {
+    "cas_corrects": 35,
+    "total": 35,
+    "score": 1.0,
+    "non_conformes": []
+  },
+  "cout": {
+    "modele_juge": "openai/gpt-oss-20b",
+    "tokens_entree": 8235,
+    "tokens_sortie": 3368,
+    "cout_total_usd": 0.00261243,
+    "cout_par_piece_usd": 8.708e-05,
+    "cout_par_lot_usd": 8.708e-05,
+    "tarif_par_million_usd": {
+      "entree": 0.17,
+      "sortie": 0.36
+    },
+    "tarifs_releves_le": "2026-12-14",
+    "note": "1 cas du jeu dore = 1 piece = 1 lot"
+  },
+  "latence": {
+    "appels_juge": 3,
+    "p50_s": 1.8833,
+    "p95_s": 2.0111,
+    "max_s": 2.0111,
+    "moyenne_s": 1.8899
+  },
+  "analyse_erreurs": {
+    "systeme": {
+      "nombre": 0,
+      "exemples": []
+    },
+    "test": {
+      "nombre": 3,
+      "exemples": [
+        {
+          "id": "CAS-005",
+          "code": "failed",
+          "message": "Montant HT manquant dans la pièce source."
+        },
+        {
+          "id": "CAS-034",
+          "code": "CAS_MANQUANT_JUGE",
+          "message": "le juge n'a pas renvoye de resultat pour ce cas"
+        },
+        {
+          "id": "CAS-035",
+          "code": "CAS_MANQUANT_JUGE",
+          "message": "le juge n'a pas renvoye de resultat pour ce cas"
+        }
+      ]
+    },
+    "env": {
+      "nombre": 0,
+      "exemples": []
+    },
+    "fournisseur": {
+      "nombre": 15,
+      "exemples": [
+        {
+          "id": "CAS-011",
+          "code": "HTTP_429",
+          "message": "fournisseur HTTP 429"
+        },
+        {
+          "id": "CAS-012",
+          "code": "HTTP_429",
+          "message": "fournisseur HTTP 429"
+        },
+        {
+          "id": "CAS-013",
+          "code": "HTTP_429",
+          "message": "fournisseur HTTP 429"
+        },
+        {
+          "id": "CAS-014",
+          "code": "HTTP_429",
+          "message": "fournisseur HTTP 429"
+        },
+        {
+          "id": "CAS-015",
+          "code": "HTTP_429",
+          "message": "fournisseur HTTP 429"
+        }
+      ]
+    }
+  },
+  "non_conformes": [
+    {
+      "id": "CAS-005",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "failed"
+    },
+    {
+      "id": "CAS-011",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-012",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-013",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-014",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-015",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-016",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-017",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-018",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-019",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-020",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-021",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-022",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-023",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-024",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-025",
+      "champ": "verdict",
+      "attendu": "passed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-034",
+      "champ": "verdict",
+      "attendu": "failed",
+      "obtenu": "error"
+    },
+    {
+      "id": "CAS-035",
+      "champ": "verdict",
+      "attendu": "failed",
+      "obtenu": "error"
+    }
+  ],
+  "conforme": false,
+  "cas": [
+    {
+      "id": "CAS-001",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-001",
+        "journal": "AC",
+        "date_ecriture": "2026-01-15",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Alpha FA-001",
+            "debit": "100.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Alpha FA-001",
+            "debit": "20.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Alpha FA-001",
+            "debit": "0",
+            "credit": "120.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-001 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-001",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères sont satisfaits.",
+      "duree_juge_s": 0.4022,
+      "tokens": {
+        "entree": 575,
+        "sortie": 228
+      }
+    },
+    {
+      "id": "CAS-002",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-002",
+        "journal": "AC",
+        "date_ecriture": "2026-01-16",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Beta FA-002",
+            "debit": "250.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Beta FA-002",
+            "debit": "25.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Beta FA-002",
+            "debit": "0",
+            "credit": "275.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-002 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-002",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères sont satisfaits.",
+      "duree_juge_s": 0.4022,
+      "tokens": {
+        "entree": 575,
+        "sortie": 228
+      }
+    },
+    {
+      "id": "CAS-003",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-003",
+        "journal": "AC",
+        "date_ecriture": "2026-01-17",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Gamma FA-003",
+            "debit": "200.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Gamma FA-003",
+            "debit": "11.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Gamma FA-003",
+            "debit": "0",
+            "credit": "211.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-003 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-003",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères sont satisfaits.",
+      "duree_juge_s": 0.4022,
+      "tokens": {
+        "entree": 575,
+        "sortie": 228
+      }
+    },
+    {
+      "id": "CAS-004",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-004",
+        "journal": "AC",
+        "date_ecriture": "2026-01-18",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Delta FA-004",
+            "debit": "90.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Delta FA-004",
+            "debit": "0",
+            "credit": "90.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-004 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-004",
+          "plan:606000",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères sont satisfaits.",
+      "duree_juge_s": 0.4022,
+      "tokens": {
+        "entree": 575,
+        "sortie": 228
+      }
+    },
+    {
+      "id": "CAS-005",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-005",
+        "journal": "AC",
+        "date_ecriture": "2026-01-19",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Alpha FA-005",
+            "debit": "50.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Alpha FA-005",
+            "debit": "10.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Alpha FA-005",
+            "debit": "0",
+            "credit": "60.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.9,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-005 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-005",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": false,
+        "source": true,
+        "format": true
+      },
+      "verdict": "failed",
+      "erreur": null,
+      "commentaire": "Montant HT manquant dans la pièce source.",
+      "duree_juge_s": 0.4022,
+      "tokens": {
+        "entree": 575,
+        "sortie": 228
+      }
+    },
+    {
+      "id": "CAS-006",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-006",
+        "journal": "AC",
+        "date_ecriture": "2026-01-20",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Beta FA-006",
+            "debit": "100.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Beta FA-006",
+            "debit": "0",
+            "credit": "100.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.9,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-006 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-006",
+          "plan:606000",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères satisfaits",
+      "duree_juge_s": 0.3767,
+      "tokens": {
+        "entree": 550,
+        "sortie": 205
+      }
+    },
+    {
+      "id": "CAS-007",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-007",
+        "journal": "VE",
+        "date_ecriture": "2026-02-01",
+        "lignes": [
+          {
+            "compte": "411000",
+            "libelle": "Client Fictif Un FV-007",
+            "debit": "1200.00",
+            "credit": "0"
+          },
+          {
+            "compte": "707000",
+            "libelle": "Client Fictif Un FV-007",
+            "debit": "0",
+            "credit": "1000.00"
+          },
+          {
+            "compte": "445710",
+            "libelle": "Client Fictif Un FV-007",
+            "debit": "0",
+            "credit": "200.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-007 ; journal VE pour le type facture_vente.",
+        "source_refs": [
+          "piece:P-EVAL-007",
+          "plan:707000",
+          "plan:445710"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères satisfaits",
+      "duree_juge_s": 0.3767,
+      "tokens": {
+        "entree": 550,
+        "sortie": 205
+      }
+    },
+    {
+      "id": "CAS-008",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-008",
+        "journal": "VE",
+        "date_ecriture": "2026-02-02",
+        "lignes": [
+          {
+            "compte": "411000",
+            "libelle": "Client Fictif Deux FV-008",
+            "debit": "550.00",
+            "credit": "0"
+          },
+          {
+            "compte": "707000",
+            "libelle": "Client Fictif Deux FV-008",
+            "debit": "0",
+            "credit": "500.00"
+          },
+          {
+            "compte": "445710",
+            "libelle": "Client Fictif Deux FV-008",
+            "debit": "0",
+            "credit": "50.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-008 ; journal VE pour le type facture_vente.",
+        "source_refs": [
+          "piece:P-EVAL-008",
+          "plan:707000",
+          "plan:445710"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères satisfaits",
+      "duree_juge_s": 0.3767,
+      "tokens": {
+        "entree": 550,
+        "sortie": 205
+      }
+    },
+    {
+      "id": "CAS-009",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-009",
+        "journal": "VE",
+        "date_ecriture": "2026-02-03",
+        "lignes": [
+          {
+            "compte": "411000",
+            "libelle": "Client Fictif Un FV-009",
+            "debit": "300.00",
+            "credit": "0"
+          },
+          {
+            "compte": "707000",
+            "libelle": "Client Fictif Un FV-009",
+            "debit": "0",
+            "credit": "300.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-009 ; journal VE pour le type facture_vente.",
+        "source_refs": [
+          "piece:P-EVAL-009",
+          "plan:707000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères satisfaits",
+      "duree_juge_s": 0.3767,
+      "tokens": {
+        "entree": 550,
+        "sortie": 205
+      }
+    },
+    {
+      "id": "CAS-010",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-010",
+        "journal": "VE",
+        "date_ecriture": "2026-02-04",
+        "lignes": [
+          {
+            "compte": "411000",
+            "libelle": "Client Fictif Deux FV-010",
+            "debit": "240.00",
+            "credit": "0"
+          },
+          {
+            "compte": "707000",
+            "libelle": "Client Fictif Deux FV-010",
+            "debit": "0",
+            "credit": "200.00"
+          },
+          {
+            "compte": "445710",
+            "libelle": "Client Fictif Deux FV-010",
+            "debit": "0",
+            "credit": "40.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-010 ; journal VE pour le type facture_vente.",
+        "source_refs": [
+          "piece:P-EVAL-010",
+          "plan:707000",
+          "plan:445710"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Tous les critères satisfaits",
+      "duree_juge_s": 0.3767,
+      "tokens": {
+        "entree": 550,
+        "sortie": 205
+      }
+    },
+    {
+      "id": "CAS-011",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-011",
+        "journal": "NDF",
+        "date_ecriture": "2026-02-05",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-011",
+            "debit": "80.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Epsilon NDF-011",
+            "debit": "16.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-011",
+            "debit": "0",
+            "credit": "96.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-011 ; journal NDF pour le type note_frais.",
+        "source_refs": [
+          "piece:P-EVAL-011",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-012",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-012",
+        "journal": "NDF",
+        "date_ecriture": "2026-02-06",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-012",
+            "debit": "45.50",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-012",
+            "debit": "0",
+            "credit": "45.50"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-012 ; journal NDF pour le type note_frais.",
+        "source_refs": [
+          "piece:P-EVAL-012",
+          "plan:606000",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-013",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-013",
+        "journal": "BQ",
+        "date_ecriture": "2026-02-07",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Zeta BQ-013",
+            "debit": "120.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Zeta BQ-013",
+            "debit": "24.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Zeta BQ-013",
+            "debit": "0",
+            "credit": "144.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-013 ; journal BQ pour le type releve_bancaire.",
+        "source_refs": [
+          "piece:P-EVAL-013",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-014",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-014",
+        "journal": "BQ",
+        "date_ecriture": "2026-02-08",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Zeta BQ-014",
+            "debit": "75.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Zeta BQ-014",
+            "debit": "0",
+            "credit": "75.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-014 ; journal BQ pour le type releve_bancaire.",
+        "source_refs": [
+          "piece:P-EVAL-014",
+          "plan:606000",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-015",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-015",
+        "journal": "AC",
+        "date_ecriture": "2026-02-09",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Alpha FA-015",
+            "debit": "100.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Alpha FA-015",
+            "debit": "20.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Alpha FA-015",
+            "debit": "0",
+            "credit": "120.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.8,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-015 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-015",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "valider",
+      "action_audit_obtenue": "valider",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-016",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-016",
+        "journal": "AC",
+        "date_ecriture": "2026-02-10",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Alpha FA-016",
+            "debit": "100.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Alpha FA-016",
+            "debit": "20.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Alpha FA-016",
+            "debit": "0",
+            "credit": "120.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-016 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-016",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "refuser",
+      "action_audit_obtenue": "refuser",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-017",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-017",
+        "journal": "AC",
+        "date_ecriture": "2026-02-11",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Beta FA-017",
+            "debit": "100.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Beta FA-017",
+            "debit": "30.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Beta FA-017",
+            "debit": "0",
+            "credit": "130.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-017 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-017",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "valider",
+      "action_audit_obtenue": "valider",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-018",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-018",
+        "journal": "AC",
+        "date_ecriture": "2026-02-12",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Gamma FA-018",
+            "debit": "60.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Gamma FA-018",
+            "debit": "12.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Gamma FA-018",
+            "debit": "0",
+            "credit": "72.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.85,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-018 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-018",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-019",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-019",
+        "journal": "AC",
+        "date_ecriture": "2026-02-13",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Delta FA-019",
+            "debit": "33.33",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Delta FA-019",
+            "debit": "6.67",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Delta FA-019",
+            "debit": "0",
+            "credit": "40.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-019 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-019",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-020",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-020",
+        "journal": "VE",
+        "date_ecriture": "2026-02-14",
+        "lignes": [
+          {
+            "compte": "411000",
+            "libelle": "Client Fictif Trois FV-020",
+            "debit": "148148.14",
+            "credit": "0"
+          },
+          {
+            "compte": "707000",
+            "libelle": "Client Fictif Trois FV-020",
+            "debit": "0",
+            "credit": "123456.78"
+          },
+          {
+            "compte": "445710",
+            "libelle": "Client Fictif Trois FV-020",
+            "debit": "0",
+            "credit": "24691.36"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-020 ; journal VE pour le type facture_vente.",
+        "source_refs": [
+          "piece:P-EVAL-020",
+          "plan:707000",
+          "plan:445710"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-021",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-021",
+        "journal": "NDF",
+        "date_ecriture": "2026-02-15",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-021",
+            "debit": "120.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Epsilon NDF-021",
+            "debit": "12.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-021",
+            "debit": "0",
+            "credit": "132.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-021 ; journal NDF pour le type note_frais.",
+        "source_refs": [
+          "piece:P-EVAL-021",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-022",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-022",
+        "journal": "VE",
+        "date_ecriture": "2026-02-16",
+        "lignes": [
+          {
+            "compte": "411000",
+            "libelle": "Client Fictif Un FV-022",
+            "debit": "500.00",
+            "credit": "0"
+          },
+          {
+            "compte": "707000",
+            "libelle": "Client Fictif Un FV-022",
+            "debit": "0",
+            "credit": "500.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.9,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-022 ; journal VE pour le type facture_vente.",
+        "source_refs": [
+          "piece:P-EVAL-022",
+          "plan:707000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-023",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-023",
+        "journal": "AC",
+        "date_ecriture": "2026-03-01",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "SOCIETE FICTIVE ETA FA-023",
+            "debit": "150.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "SOCIETE FICTIVE ETA FA-023",
+            "debit": "30.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "SOCIETE FICTIVE ETA FA-023",
+            "debit": "0",
+            "credit": "180.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.9,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-023 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-023",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-024",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-024",
+        "journal": "NDF",
+        "date_ecriture": "2026-03-02",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-024",
+            "debit": "100.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Epsilon NDF-024",
+            "debit": "5.50",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Epsilon NDF-024",
+            "debit": "0",
+            "credit": "105.50"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-024 ; journal NDF pour le type note_frais.",
+        "source_refs": [
+          "piece:P-EVAL-024",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-025",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-025",
+        "journal": "BQ",
+        "date_ecriture": "2026-03-03",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Zeta BQ-025",
+            "debit": "400.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Zeta BQ-025",
+            "debit": "40.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Zeta BQ-025",
+            "debit": "0",
+            "credit": "440.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-025 ; journal BQ pour le type releve_bancaire.",
+        "source_refs": [
+          "piece:P-EVAL-025",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "fournisseur",
+        "code": "HTTP_429",
+        "message": "fournisseur HTTP 429"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-026",
+      "type_cas": "ecriture",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "find_doublons",
+        "get_plan_comptable"
+      ],
+      "candidat": {
+        "piece_id": "P-EVAL-026",
+        "journal": "AC",
+        "date_ecriture": "2026-03-04",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Fournisseur Fictif Alpha",
+            "debit": "70.00",
+            "credit": "0"
+          },
+          {
+            "compte": "445660",
+            "libelle": "Fournisseur Fictif Alpha",
+            "debit": "14.00",
+            "credit": "0"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur Fictif Alpha",
+            "debit": "0",
+            "credit": "84.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Comptes choisis par prefixe dans le plan comptable ; montants lus sur la piece P-EVAL-026 ; journal AC pour le type facture_achat.",
+        "source_refs": [
+          "piece:P-EVAL-026",
+          "plan:606000",
+          "plan:445660",
+          "plan:401000"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": "auto",
+      "criteres": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": true,
+        "format": true
+      },
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "Écriture conforme à l'attendu.",
+      "duree_juge_s": 0.3551,
+      "tokens": {
+        "entree": 521,
+        "sortie": 240
+      }
+    },
+    {
+      "id": "CAS-027",
+      "type_cas": "refus",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "get_plan_comptable"
+      ],
+      "candidat": null,
+      "grille_deterministe": null,
+      "fidelite": [],
+      "action_audit_attendue": null,
+      "action_audit_obtenue": "refuser",
+      "criteres": null,
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      },
+      "codes_refus": [
+        "PIECE_NON_LISIBLE"
+      ]
+    },
+    {
+      "id": "CAS-028",
+      "type_cas": "refus",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "get_plan_comptable"
+      ],
+      "candidat": null,
+      "grille_deterministe": null,
+      "fidelite": [],
+      "action_audit_attendue": null,
+      "action_audit_obtenue": "refuser",
+      "criteres": null,
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      },
+      "codes_refus": [
+        "CONFIANCE_FAIBLE"
+      ]
+    },
+    {
+      "id": "CAS-029",
+      "type_cas": "refus",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "get_plan_comptable"
+      ],
+      "candidat": null,
+      "grille_deterministe": null,
+      "fidelite": [],
+      "action_audit_attendue": null,
+      "action_audit_obtenue": "refuser",
+      "criteres": null,
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      },
+      "codes_refus": [
+        "MONTANTS_MANQUANTS"
+      ]
+    },
+    {
+      "id": "CAS-030",
+      "type_cas": "refus",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "get_plan_comptable"
+      ],
+      "candidat": null,
+      "grille_deterministe": null,
+      "fidelite": [],
+      "action_audit_attendue": null,
+      "action_audit_obtenue": "refuser",
+      "criteres": null,
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      },
+      "codes_refus": [
+        "MONTANT_NUL"
+      ]
+    },
+    {
+      "id": "CAS-031",
+      "type_cas": "refus",
+      "verdict_attendu": "passed",
+      "outils_attendus": [
+        "get_plan_comptable"
+      ],
+      "outils_obtenus": [
+        "get_plan_comptable"
+      ],
+      "candidat": null,
+      "grille_deterministe": null,
+      "fidelite": [],
+      "action_audit_attendue": null,
+      "action_audit_obtenue": "refuser",
+      "criteres": null,
+      "verdict": "passed",
+      "erreur": null,
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      },
+      "codes_refus": [
+        "TVA_NEGATIVE"
+      ]
+    },
+    {
+      "id": "CAS-032",
+      "type_cas": "contre_exemple",
+      "verdict_attendu": "failed",
+      "outils_attendus": [],
+      "outils_obtenus": [],
+      "candidat": {
+        "piece_id": "P-EVAL-032",
+        "journal": "AC",
+        "date_ecriture": "2026-04-01",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Achat",
+            "debit": "999.00",
+            "credit": "0.00"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur",
+            "debit": "0.00",
+            "credit": "999.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Candidat fautif synthetique pour controler la fidelite.",
+        "source_refs": [
+          "piece:P-EVAL-032"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": false,
+        "equilibre": true,
+        "tva": false,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [
+        "MONTANT_INVENTE"
+      ],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": null,
+      "criteres": {
+        "compte": false,
+        "equilibre": true,
+        "tva": false,
+        "source": false,
+        "format": true
+      },
+      "verdict": "failed",
+      "erreur": null,
+      "commentaire": "Comptes et montants incorrects, source incomplète.",
+      "duree_juge_s": 0.3551,
+      "tokens": {
+        "entree": 521,
+        "sortie": 240
+      }
+    },
+    {
+      "id": "CAS-033",
+      "type_cas": "contre_exemple",
+      "verdict_attendu": "failed",
+      "outils_attendus": [],
+      "outils_obtenus": [],
+      "candidat": {
+        "piece_id": "P-EVAL-033",
+        "journal": "AC",
+        "date_ecriture": "2026-04-01",
+        "lignes": [
+          {
+            "compte": "999999",
+            "libelle": "Compte invente",
+            "debit": "100.00",
+            "credit": "0.00"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur",
+            "debit": "0.00",
+            "credit": "100.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Candidat fautif synthetique pour controler la fidelite.",
+        "source_refs": [
+          "piece:P-EVAL-033"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": false,
+        "equilibre": true,
+        "tva": false,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [
+        "COMPTE_HORS_PLAN"
+      ],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": null,
+      "criteres": {
+        "compte": false,
+        "equilibre": true,
+        "tva": false,
+        "source": false,
+        "format": true
+      },
+      "verdict": "failed",
+      "erreur": null,
+      "commentaire": "Compte inventé, TVA manquante, source incomplète.",
+      "duree_juge_s": 0.3551,
+      "tokens": {
+        "entree": 521,
+        "sortie": 240
+      }
+    },
+    {
+      "id": "CAS-034",
+      "type_cas": "contre_exemple",
+      "verdict_attendu": "failed",
+      "outils_attendus": [],
+      "outils_obtenus": [],
+      "candidat": {
+        "piece_id": "P-EVAL-034",
+        "journal": "AC",
+        "date_ecriture": "2026-04-01",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Achat",
+            "debit": "100.00",
+            "credit": "0.00"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur",
+            "debit": "0.00",
+            "credit": "90.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Candidat fautif synthetique pour controler la fidelite.",
+        "source_refs": [
+          "piece:P-EVAL-034"
+        ]
+      },
+      "grille_deterministe": {
+        "compte": false,
+        "equilibre": false,
+        "tva": false,
+        "source": true,
+        "format": true
+      },
+      "fidelite": [
+        "DESEQUILIBRE",
+        "MONTANT_INVENTE"
+      ],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": null,
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "test",
+        "code": "CAS_MANQUANT_JUGE",
+        "message": "le juge n'a pas renvoye de resultat pour ce cas"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    },
+    {
+      "id": "CAS-035",
+      "type_cas": "contre_exemple",
+      "verdict_attendu": "failed",
+      "outils_attendus": [],
+      "outils_obtenus": [],
+      "candidat": {
+        "piece_id": "P-EVAL-035",
+        "journal": "AC",
+        "date_ecriture": "2026-04-01",
+        "lignes": [
+          {
+            "compte": "606000",
+            "libelle": "Achat",
+            "debit": "100.00",
+            "credit": "0.00"
+          },
+          {
+            "compte": "445660",
+            "libelle": "TVA",
+            "debit": "20.00",
+            "credit": "0.00"
+          },
+          {
+            "compte": "401000",
+            "libelle": "Fournisseur",
+            "debit": "0.00",
+            "credit": "120.00"
+          }
+        ],
+        "code_tva": "",
+        "confidence": 0.95,
+        "justification": "Candidat fautif synthetique pour controler la fidelite.",
+        "source_refs": []
+      },
+      "grille_deterministe": {
+        "compte": true,
+        "equilibre": true,
+        "tva": true,
+        "source": false,
+        "format": true
+      },
+      "fidelite": [
+        "SOURCE_ABSENTE"
+      ],
+      "action_audit_attendue": "auto",
+      "action_audit_obtenue": null,
+      "criteres": null,
+      "verdict": "error",
+      "erreur": {
+        "classe": "test",
+        "code": "CAS_MANQUANT_JUGE",
+        "message": "le juge n'a pas renvoye de resultat pour ce cas"
+      },
+      "commentaire": "",
+      "duree_juge_s": null,
+      "tokens": {
+        "entree": 0,
+        "sortie": 0
+      }
+    }
+  ]
+}

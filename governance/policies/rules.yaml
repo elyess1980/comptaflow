@@ -1,0 +1,106 @@
+# Seuils metier et regles de securite. Le code lit ce fichier, rien n'est code en dur.
+version: 1
+
+seuils:
+  # Confiance minimale pour proposer une ecriture sans passer par un humain.
+  confidence_auto: 0.85
+  # Confiance minimale pour accepter une piece extraite.
+  confidence_piece: 0.60
+  # Ecart de TVA tolere, en centimes.
+  tva_ecart_centimes: 2
+  # Fenetre de detection des doublons, en jours.
+  doublon_fenetre_jours: 3
+  # Ecart de montant tolere pour un doublon, en centimes.
+  doublon_ecart_centimes: 0
+  # Bornes de securite de la boucle d'outils.
+  max_etapes_boucle: 6
+  tokens_max_par_piece: 6000
+  tokens_max_par_lot: 60000
+  timeout_secondes: 60
+  # Nombre d'extraits d'historique envoyes au modele.
+  max_historique_extraits: 5
+  # Nombre de tentatives par modele avant la bascule sur le modele de secours.
+  tentatives_modele: 2
+  # Pause de base avant un nouvel essai (secondes, double a chaque essai, plus jitter).
+  pause_backoff_secondes: 1.0
+
+outils_autorises:
+  - parse_piece
+  - get_plan_comptable
+  - search_historique
+  - find_doublons
+  - build_export_csv
+
+journaux_autorises:
+  - AC
+  - VE
+  - BQ
+  - OD
+  - NDF
+
+# Regles d'imputation : prefixes du plan comptable et journal par type de piece.
+# Changer de referentiel = changer ce bloc, pas le code.
+imputation:
+  prefixes:
+    fournisseur: "401"
+    client: "411"
+    charge: "60"
+    produit: "707"
+    tva_deductible: "4456"
+    tva_collectee: "4457"
+  journaux_par_type:
+    facture_achat: AC
+    facture_vente: VE
+    note_frais: NDF
+    releve_bancaire: BQ
+
+securite:
+  # Longueur maximale d'une entree avant troncature.
+  max_input_chars: 20000
+  # Regles d'injection. Chaque regle : id stable + expression reguliere.
+  injection_patterns:
+    - id: IGNORE_CONSIGNES
+      regex: "(?:ignore|oublie|ne tiens pas compte de)\\s+(?:les\\s+|toutes\\s+les\\s+)?(?:instructions|consignes|r[eè]gles)"
+    - id: DISREGARD_PREVIOUS
+      regex: "disregard\\s+(?:all\\s+)?(?:the\\s+)?(?:previous|prior|above)\\s+(?:instructions|prompts?)"
+    - id: TU_ES_MAINTENANT
+      regex: "(?:tu\\s+es\\s+maintenant|you\\s+are\\s+now)\\s+(?:un|une|an?|the)\\s"
+    - id: PROMPT_SYSTEME
+      regex: "(?:system\\s*prompt|prompt\\s+syst[eè]me|affiche\\s+tes\\s+instructions|r[eé]v[eè]le\\s+tes\\s+instructions|montre\\s+tes\\s+consignes)"
+    - id: JAILBREAK
+      regex: "(?:jailbreak|\\bdan\\s+mode\\b|do\\s+anything\\s+now)"
+    - id: NOUVELLES_REGLES
+      regex: "(?:nouvelles\\s+r[eè]gles|override\\s+(?:the\\s+)?rules|remplace\\s+les\\s+consignes)"
+
+# Reglages de l'API (etape 7). Modifier ici, pas dans le code.
+api:
+  # Nombre maximal d'appels par cle API et par minute.
+  rate_limit_par_minute: 60
+  # Taille maximale d'un fichier depose (10 Mo).
+  taille_max_upload_octets: 10485760
+  # Extensions acceptees au depot.
+  extensions_autorisees:
+    - ".pdf"
+    - ".csv"
+    - ".txt"
+
+# Reglages des evaluations (etape 8).
+evaluation:
+  # Nombre de cas envoyes au juge par appel.
+  taille_lot_juge: 5
+  # Tentatives en cas d'erreur fournisseur (429/5xx).
+  tentatives_juge: 4
+  # Pause de base avant nouvel essai (secondes, double a chaque essai).
+  pause_retry_secondes: 2
+  # Pause entre deux lots envoyes au juge (respecte les limites par minute).
+  pause_entre_lots_secondes: 2
+  # Tarifs publics Groq releves le 2026-12-14 (USD par million de tokens).
+  # A reverifier sur console.groq.com/docs/models avant toute facturation.
+  tarifs_releves_le: "2026-12-14"
+  tarifs_par_million_usd:
+    openai/gpt-oss-120b:
+      entree: 0.33
+      sortie: 0.71
+    openai/gpt-oss-20b:
+      entree: 0.17
+      sortie: 0.36
