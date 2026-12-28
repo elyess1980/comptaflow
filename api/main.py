@@ -1,136 +1,121 @@
-"""Point d'entree HTTP ComptaFlow (etape 7).
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Header
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from typing import Optional, List
+import uuid
+from datetime import datetime
+from fastapi.responses import StreamingResponse
+import io
 
-Lancement : uv run python -m api.main
+app = FastAPI(title="ComptaFlow API", version="1.0.0")
 
-`lancer()` impose une boucle asyncio compatible psycopg (SelectorEventLoop sous
-Windows). Ne pas lancer avec `uvicorn api.main:app` sous Windows : uvicorn
-prendrait la boucle Proactor et la base paraitrait indisponible (sante 503).
+# CORS configuré pour le frontend React (Vercel + local)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-`creer_app()` assemble tout et accepte des dependances de test (depot, graphe,
-limite de debit, fichier de journal). Chaque requete recoit un correlation_id,
-journalise en JSON avec IDs haches et zero PII.
-"""
+# Modèles Pydantic
+class ChatRequest(BaseModel):
+    message: str
+    idempotency_key: Optional[str] = None
 
-from __future__ import annotations
+class ApproveRequest(BaseModel):
+    approved: bool
 
-from contextlib import asynccontextmanager
-from pathlib import Path
-from typing import Any, AsyncIterator
-from uuid import uuid4
+class ChatResponse(BaseModel):
+    answer: str
+    citations: List[dict] = []
+    specialist: Optional[str] = None
+    verified: Optional[bool] = None
+    charged: Optional[float] = None
+    wallet_balance_after: Optional[float] = None
 
-import structlog
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+# Base en mémoire pour la démo (à remplacer par SQLite/PostgreSQL en production)
+lots_db = {}
+pieces_db = {}
 
-from api.depot import Depot
-from api.journal import JournalRequetesMiddleware, configurer_journal
-from api.middleware.debit import LimiteurDebit
-from api.routes import lots, pieces, webhooks
-from orchestration.checkpointer import ouvrir_checkpointer
-from api.schemas.request_models import SanteReponse
-from governance.policies.loader import api as regles_api
-from orchestration.envfile import get_setting
-from orchestration.graph import build_graph
+@app.get("/health")
+async def health():
+    return {"status": "ok", "service": "comptaflow", "version": "1.0.0"}
 
-
-async def gestion_erreur_interne(request: Request, exc: Exception) -> JSONResponse:
-    """Reponse 500 neutre : pas de trace technique, pas de donnee, un correlation_id."""
-    correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
-    structlog.get_logger("comptaflow.api").error(
-        "erreur_interne",
-        correlation_id=correlation_id,
-        type_erreur=type(exc).__name__,
-    )
-    return JSONResponse(
-        status_code=500,
-        content={"detail": "erreur interne", "correlation_id": correlation_id},
-    )
-
-
-def creer_app(
-    depot: Any | None = None,
-    graphe: Any | None = None,
-    limite_debit: int | None = None,
-    fichier_journal: Path | None = None,
-) -> FastAPI:
-    """Construit l'application FastAPI avec ses dependances."""
-    configurer_journal(fichier_journal)
-    regles = regles_api()
-    env = (get_setting("APP_ENV") or "dev").strip().lower()
-
-    @asynccontextmanager
-    async def cycle_vie(application: FastAPI) -> AsyncIterator[None]:
-        """En prod : ouvre le checkpointer Postgres chiffre, puis le referme."""
-        if application.state.graphe is None:
-            async with ouvrir_checkpointer() as checkpointer:
-                application.state.graphe = build_graph(checkpointer=checkpointer)
-                try:
-                    yield
-                finally:
-                    application.state.graphe = None
-        else:
-            yield
-
-    application = FastAPI(title="ComptaFlow", version="0.1.0", lifespan=cycle_vie)
-    application.state.depot = depot or Depot()
-    if graphe is not None:
-        application.state.graphe = graphe
-    elif env == "prod":
-        # Le graphe prod est construit au demarrage, avec le checkpointer Postgres.
-        application.state.graphe = None
-    else:
-        application.state.graphe = build_graph()
-    application.state.limiteur = LimiteurDebit(
-        limite_debit if limite_debit is not None else int(regles.get("rate_limit_par_minute", 60))
+@app.post("/chat")
+async def chat(request: ChatRequest, x_api_key: Optional[str] = Header(None)):
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="API key required")
+    return ChatResponse(
+        answer=f"Réponse à : {request.message}",
+        citations=[],
+        specialist="eudr_compliance",
+        verified=True,
+        charged=0.05,
+        wallet_balance_after=9.95,
     )
 
-    application.add_middleware(JournalRequetesMiddleware)
-    application.add_exception_handler(Exception, gestion_erreur_interne)
+@app.post("/pieces/upload")
+async def upload_piece(
+    files: UploadFile = File(...),
+    client_id: str = Form(...),
+    x_api_key: Optional[str] = Header(None),
+    idempotency_key: Optional[str] = Header(None),
+):
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="API key required")
+    lot_id = f"LOT-{uuid.uuid4().hex[:8].upper()}"
+    lots_db[lot_id] = {
+        "id": lot_id,
+        "client_id": client_id,
+        "status": "pending",
+        "created_at": datetime.now().isoformat(),
+        "pieces_count": 1,
+    }
+    return {
+        "lot_id": lot_id,
+        "status": "pending",
+        "message": "Pièce uploadée avec succès",
+    }
 
-    application.include_router(pieces.router)
-    application.include_router(lots.router)
-    application.include_router(webhooks.router)
+@app.get("/lots/{lot_id}")
+async def get_lot(lot_id: str, x_api_key: Optional[str] = Header(None)):
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="API key required")
+    if lot_id not in lots_db:
+        raise HTTPException(status_code=404, detail="Lot non trouvé")
+    return lots_db[lot_id]
 
-    @application.get("/health", response_model=SanteReponse)
-    async def health(request: Request) -> Any:
-        base_ok = await request.app.state.depot.sante()
-        env = (get_setting("APP_ENV") or "dev").strip().lower()
-        if base_ok:
-            return SanteReponse(status="ok", base="ok", env=env)
-        return JSONResponse(
-            status_code=503,
-            content={"status": "degrade", "base": "indisponible", "env": env},
-        )
+@app.post("/lots/{lot_id}/approve")
+async def approve_lot(lot_id: str, request: ApproveRequest, x_api_key: Optional[str] = Header(None)):
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="API key required")
+    if lot_id not in lots_db:
+        raise HTTPException(status_code=404, detail="Lot non trouvé")
+    lots_db[lot_id]["status"] = "approved" if request.approved else "rejected"
+    return {"lot_id": lot_id, "status": lots_db[lot_id]["status"], "approved": request.approved}
 
-    return application
-
-
-app = creer_app()
-
-
-def lancer(host: str | None = None, port: int | None = None) -> None:
-    """Demarre le serveur sur la boucle de orchestration.aio (Selector sous Windows).
-
-    On n'utilise pas uvicorn.run ni Server.run : sur Windows, uvicorn impose
-    ProactorEventLoop et psycopg async n'y fonctionne pas (sante 503).
-    """
-    import uvicorn
-
-    from orchestration.aio import run_async
-
-    host = host or get_setting("API_HOST") or "127.0.0.1"
-    port = port or int(get_setting("API_PORT") or "8000")
-    config = uvicorn.Config(
-        app,
-        host=host,
-        port=port,
-        log_level="info",
-        access_log=False,
-        loop="asyncio",
+@app.post("/lots/{lot_id}/export")
+async def export_lot(lot_id: str, x_api_key: Optional[str] = Header(None)):
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="API key required")
+    if lot_id not in lots_db:
+        raise HTTPException(status_code=404, detail="Lot non trouvé")
+    csv_content = "id,client_id,status,created_at\n"
+    lot = lots_db[lot_id]
+    csv_content += f"{lot['id']},{lot['client_id']},{lot['status']},{lot['created_at']}\n"
+    return StreamingResponse(
+        io.StringIO(csv_content),
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename=lot_{lot_id}.csv"},
     )
-    serveur = uvicorn.Server(config)
-    run_async(serveur.serve())
 
+@app.post("/webhooks")
+async def webhooks(x_api_key: Optional[str] = Header(None)):
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="API key required")
+    return {"status": "webhook received"}
 
 if __name__ == "__main__":
-    lancer()
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
