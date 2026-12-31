@@ -24,6 +24,10 @@ validation humaine obligatoire, puis export CSV avec empreinte SHA-256.
 | Évaluations | 35 cas fictifs, juge `openai/gpt-oss-20b`, rapport dans `evals/reports/` |
 | Image Docker durcie | non-root `appuser` (uid 1000), racine en lecture seule, `cap_drop: ALL`, `no-new-privileges` |
 
+Le CORS est désactivé par défaut. Pour un frontend hébergé séparément, renseigner
+`CORS_ORIGINS` dans `.env` avec ses origines exactes, séparées par des virgules
+(par exemple `https://app.example.com`). Les jokers (`*`) sont refusés.
+
 Le seul appel au modèle en production est le routage du superviseur (`openai/gpt-oss-120b`,
 secours `openai/gpt-oss-20b`). Les 4 spécialistes appliquent les règles en code déterministe
 (`governance/policies/rules.yaml`) ; leurs prompts versionnés existent dans `prompts/library/`.
@@ -162,7 +166,9 @@ Le dossier `data/` n'est pas fourni : créez un fichier CSV fictif avec l'en-tê
 uv run pytest -q
 ```
 
-Attendu au 2026-12-15 : `159 passed`.
+Dernière vérification locale : `132 passed, 30 skipped` (162 tests collectés).
+Les tests ignorés nécessitent PostgreSQL et des clés API de test ; ils ne sont pas
+comptés comme validés dans cet environnement.
 
 Contrôles live (le premier et le dernier appellent Groq : coût faible, réel) :
 

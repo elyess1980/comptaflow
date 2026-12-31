@@ -43,7 +43,7 @@ def test_le_client_id_utilise_est_celui_du_contexte(monkeypatch: pytest.MonkeyPa
         return []
 
     monkeypatch.setattr(module_histo, "rechercher_historique", faux)
-    monkeypatch.setattr(module_histo, "base_disponible", lambda: True, raising=False)
+    monkeypatch.setattr("tools.definitions.db.base_disponible", lambda: True)
 
     resultat = asyncio.run(appeler("search_historique", {"texte": "bois"}, CTX))
     assert resultat == []
